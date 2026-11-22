@@ -91,6 +91,12 @@ describe('applyOneOffSpend', () => {
     expect(balances(applyOneOffSpend(accounts, 250).accounts)).toEqual([0, 0, 50, 100]);
     expect(applyOneOffSpend(accounts, 0).spendable).toBe(300);
   });
+
+  it('never spends Emergency cash', () => {
+    const accounts = [{ ...savings, currentBalance: 100, isEmergencyCash: true }, { ...isa, currentBalance: 100 }];
+    expect(balances(applyOneOffSpend(accounts, 150).accounts)).toEqual([100, 0]);
+    expect(applyOneOffSpend(accounts, 0).spendable).toBe(100);
+  });
 });
 
 describe('calculateOverSaving', () => {

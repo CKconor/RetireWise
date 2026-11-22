@@ -17,16 +17,16 @@ import {
 } from '@/lib/verdict';
 import { cn } from '@/lib/utils';
 
-/** The real plan, without Emergency cash, as the Safety features all see it. */
+/** The real plan, as the Safety features all see it. */
 export function useRetirementPlan(): RetirementPlan {
-  const { profile, retirementAccounts, drawdownConfig, effectiveLumpSumWithdrawals } = useRetirementState();
+  const { profile, accounts, drawdownConfig, effectiveLumpSumWithdrawals } = useRetirementState();
   return useMemo(() => ({
-    accounts: retirementAccounts,
+    accounts: accounts,
     profile,
     withdrawals: effectiveLumpSumWithdrawals,
     retirementReturn: drawdownConfig.drawdownReturnRate,
     accountOrder: drawdownConfig.accountOrder,
-  }), [retirementAccounts, profile, effectiveLumpSumWithdrawals, drawdownConfig.drawdownReturnRate, drawdownConfig.accountOrder]);
+  }), [accounts, profile, effectiveLumpSumWithdrawals, drawdownConfig.drawdownReturnRate, drawdownConfig.accountOrder]);
 }
 
 export function hasSpending({ profile }: RetirementPlan): boolean {

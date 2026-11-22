@@ -1,5 +1,5 @@
 import { Account, AccountType, JobLossDrillInputs, LumpSumWithdrawal, UserProfile } from '@/types';
-import { getContributionForYear, getRetirementAccounts } from '@/lib/calculations';
+import { getContributionForYear } from '@/lib/calculations';
 import { scaleContributions } from '@/lib/over-saving';
 import { calculateWithdrawalTax, drawFromAccounts } from '@/lib/drawdown';
 import { findSmallestPassing, getProjectedPot, type RetirementPlan } from '@/lib/retirement-simulator';
@@ -142,7 +142,6 @@ export interface JobLossDrill {
  */
 export function runJobLossDrill(
   plan: RetirementPlan,
-  allAccounts: Account[],
   livingCostsMonthly: number,
   { monthsOutOfWork, moneyReceived, restartPercent }: JobLossDrillInputs
 ): JobLossDrill {
@@ -153,7 +152,7 @@ export function runJobLossDrill(
     if (amount > 0) lumpSums.push({ id: `drill-${accountId}-${age}-${name}`, name, amount, age, accountId });
   };
 
-  const inRetirementPot = new Set(getRetirementAccounts(allAccounts).map((account) => account.id));
+  const allAccounts = plan.accounts;
   const spendOrder = [
     ...allAccounts.filter((account) => account.isEmergencyCash),
     ...ACCESSIBLE_ORDER.flatMap((type) => allAccounts.filter((account) => !account.isEmergencyCash && account.type === type)),
@@ -181,7 +180,7 @@ export function runJobLossDrill(
       if (take <= 0) continue;
       available.set(account.id, (available.get(account.id) ?? 0) - take);
       toPay -= take;
-      if (inRetirementPot.has(account.id)) takeOut(account.id, take, age, 'Living costs');
+      takeOut(account.id, take, age, 'Living costs');
     }
     unfundedLivingCosts += toPay;
   }

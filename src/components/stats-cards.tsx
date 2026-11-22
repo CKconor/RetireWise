@@ -11,11 +11,9 @@ interface StatsCardsProps {
 }
 
 export function StatsCards({ profile }: StatsCardsProps) {
-  const { totalBalance: retirementPot, totalContributions: monthlyContributions } = useRetirementSummary();
+  const { totalBalance: portfolioToday, totalContributions: monthlyContributions } = useRetirementSummary();
   const { accounts } = useRetirementState();
-  // Everything you hold today, emergency cash included; the projections use the retirement pot only
-  const portfolioToday = calculateTotalBalance(accounts);
-  const emergencyCash = portfolioToday - retirementPot;
+  const emergencyCash = calculateTotalBalance(accounts.filter((account) => account.isEmergencyCash));
 
   const savingsRate = profile.annualSalary > 0
     ? Math.round((monthlyContributions * 12 / profile.annualSalary) * 100)

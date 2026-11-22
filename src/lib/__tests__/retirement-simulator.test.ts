@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { calculateAnnualRetirementExpenses, calculateReducedTarget, getRetirementAccounts } from '@/lib/calculations';
+import { calculateAnnualRetirementExpenses, calculateReducedTarget } from '@/lib/calculations';
 import { calculateEnough, findSmallestPassing, resolvePlanningProfile, simulateRetirement, type RetirementPlan } from '@/lib/retirement-simulator';
 import { computeRetirement } from '@/lib/retirement-engine';
 import type { Account, UserProfile } from '@/types';
@@ -175,13 +175,6 @@ describe('resolvePlanningProfile', () => {
   });
 });
 
-describe('getRetirementAccounts', () => {
-  it('leaves Emergency cash out of the retirement pot', () => {
-    const cash = makeAccount({ id: 'cash', type: 'savings', isEmergencyCash: true });
-    const isa = makeAccount({ id: 'isa' });
-    expect(getRetirementAccounts([cash, isa])).toEqual([isa]);
-  });
-});
 
 describe('dashboard figures once Enough is the target', () => {
   it('measures the plan against Enough itself, without taking off state pension again', () => {

@@ -290,7 +290,7 @@ export function AccountForm({ open, onOpenChange, account, profile, onSave }: Ac
                 <Checkbox id="isEmergencyCash" checked={isEmergencyCash} onCheckedChange={(checked) => setIsEmergencyCash(checked === true)} />
                 This is Emergency cash
               </label>
-              <p className="text-xs text-ink-10">Counts towards net worth, but not your retirement pot or Verdict.</p>
+              <p className="text-xs text-ink-10">Counts towards your plan like any savings. It&apos;s spent first in the Job-loss drill and never used for one-off spending.</p>
             </div>
           )}
 

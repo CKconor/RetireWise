@@ -11,7 +11,7 @@ import {
   ProjectionBaseline,
 } from '@/types';
 import { applyProfilePatch, loadState, saveState, createAccount, createWithdrawal, DEFAULT_DRAWDOWN_CONFIG, DEFAULT_STATE } from '@/lib/storage';
-import { buildBaselinePoints, getRetirementAccounts } from '@/lib/calculations';
+import { buildBaselinePoints } from '@/lib/calculations';
 import { resolvePlanningProfile } from '@/lib/retirement-simulator';
 
 // ── State shape (read) ────────────────────────────────────────────────────────
@@ -19,9 +19,8 @@ import { resolvePlanningProfile } from '@/lib/retirement-simulator';
 export interface RetirementState {
   /** The profile to plan against: its target is Lifestyle Enough once spending is entered */
   profile: UserProfile;
-  /** All accounts, including Emergency cash. Use retirementAccounts for projections */
+  /** All accounts, Emergency cash included */
   accounts: Account[];
-  retirementAccounts: Account[];
   drawdownConfig: DrawdownConfig;
   netWorthHistory: NetWorthSnapshot[];
   lumpSumWithdrawals: LumpSumWithdrawal[];
@@ -215,7 +214,7 @@ export function RetirementProvider({ children }: { children: React.ReactNode }) 
   const setProjectionBaseline = useCallback(() => {
     setAppState((prev) => {
       const { monthlyPoints, accountMeta } = buildBaselinePoints(
-        getRetirementAccounts(prev.accounts),
+        prev.accounts,
         prev.profile,
         prev.lumpSumWithdrawals ?? []
       );
@@ -240,18 +239,16 @@ export function RetirementProvider({ children }: { children: React.ReactNode }) 
       const lumpSumWithdrawals = appState.lumpSumWithdrawals ?? [];
       const lumpSumsEnabled = appState.lumpSumsEnabled ?? true;
       const effectiveLumpSumWithdrawals = lumpSumsEnabled ? lumpSumWithdrawals : [];
-      const retirementAccounts = getRetirementAccounts(appState.accounts);
       const drawdownConfig = appState.drawdownConfig ?? DEFAULT_DRAWDOWN_CONFIG;
       return {
         profile: resolvePlanningProfile({
-          accounts: retirementAccounts,
+          accounts: appState.accounts,
           profile: appState.profile,
           withdrawals: effectiveLumpSumWithdrawals,
           retirementReturn: drawdownConfig.drawdownReturnRate,
           accountOrder: drawdownConfig.accountOrder,
         }),
         accounts: appState.accounts,
-        retirementAccounts,
         drawdownConfig,
         netWorthHistory: appState.netWorthHistory,
         lumpSumWithdrawals,

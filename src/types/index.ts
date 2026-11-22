@@ -15,7 +15,7 @@ export interface Account {
   annualReturnRate: number; // percentage, e.g., 7 for 7%
   annualContributionIncrease: number; // percentage, e.g., 2 for 2% yearly increase
   contributionChanges?: ContributionChange[]; // future contribution changes, in any order
-  isEmergencyCash?: boolean; // savings set aside for a crisis: net worth, but not the retirement pot
+  isEmergencyCash?: boolean; // savings set aside for a crisis: in the plan, spent first in the Job-loss drill, never one-off spending
   allowContributionCut?: boolean; // pension accounts only: Over-saving may reduce this saving
 }
 

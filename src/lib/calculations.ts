@@ -405,10 +405,6 @@ export function calculateAccountProjections(
 /**
  * Calculate total current balance across all accounts
  */
-export function getRetirementAccounts(accounts: Account[]): Account[] {
-  return accounts.filter((account) => !account.isEmergencyCash);
-}
-
 export function calculateTotalBalance(accounts: Account[]): number {
   return accounts.reduce((sum, account) => sum + account.currentBalance, 0);
 }

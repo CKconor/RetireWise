@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 import { ShieldAlert } from 'lucide-react';
-import { useRetirementMutations, useRetirementState } from '@/contexts/retirement-store-context';
+import { useRetirementMutations } from '@/contexts/retirement-store-context';
 import { Callout } from '@/components/ui/callout';
 import { Label } from '@/components/ui/label';
 import { SectionCard } from '@/components/ui/section-card';
@@ -16,7 +16,6 @@ import { hasSpending, NumberInput, useRetirementPlan, VerdictFixes, VerdictTable
 const monthsText = (months: number) => `${months} ${months === 1 ? 'month' : 'months'}`;
 
 export function JobLossSection() {
-  const { accounts } = useRetirementState();
   const { profile: profileMutations } = useRetirementMutations();
   const plan = useRetirementPlan();
   const { profile } = plan;
@@ -25,9 +24,9 @@ export function JobLossSection() {
   const setInputs = (patch: Partial<JobLossDrillInputs>) => profileMutations.update({ jobLossDrill: { ...inputs, ...patch } });
 
   const drill = useMemo(
-    () => (livingCostsMonthly ? runJobLossDrill(plan, accounts, livingCostsMonthly, inputs) : null),
+    () => (livingCostsMonthly ? runJobLossDrill(plan, livingCostsMonthly, inputs) : null),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- inputs is rebuilt from these three values
-    [plan, accounts, livingCostsMonthly, inputs.monthsOutOfWork, inputs.moneyReceived, inputs.restartPercent]
+    [plan, livingCostsMonthly, inputs.monthsOutOfWork, inputs.moneyReceived, inputs.restartPercent]
   );
   const verdicts = useMemo(
     () => (drill && hasSpending(plan) ? { before: evaluateVerdict(plan), after: evaluateVerdict(drill.planAfter) } : null),

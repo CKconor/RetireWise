@@ -50,9 +50,9 @@ export function applyMonthlyCut(accounts: Account[], cut: number): { accounts: A
   };
 }
 
-/** Takes a one-off amount from balances: GIAs, then savings, then ISAs. Never pensions. */
+/** Takes a one-off amount from balances: GIAs, then savings, then ISAs. Never pensions or Emergency cash. */
 export function applyOneOffSpend(accounts: Account[], amount: number): { accounts: Account[]; spendable: number } {
-  const spendFrom = accounts.filter((account) => SPEND_ORDER.includes(account.type)).sort((a, b) => orderOf(SPEND_ORDER, a) - orderOf(SPEND_ORDER, b));
+  const spendFrom = accounts.filter((account) => SPEND_ORDER.includes(account.type) && !account.isEmergencyCash).sort((a, b) => orderOf(SPEND_ORDER, a) - orderOf(SPEND_ORDER, b));
   const taken = new Map<string, number>();
   let remaining = amount;
   for (const account of spendFrom) {

@@ -33,7 +33,7 @@ A worked example of losing work: how long Emergency cash lasts and what pausing 
 _Avoid_: Fire drill, stress test
 
 **Emergency cash**:
-Money set aside to be spent straight away in a crisis. It counts towards net worth but not towards the retirement pot.
+Money set aside to be spent straight away in a crisis. It counts towards the retirement pot like any savings, is spent first in the Job-loss drill, and is never used for Over-saving's one-off spending.
 _Avoid_: Rainy-day fund, safety buffer
 
 **Over-saving**:
