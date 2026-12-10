@@ -71,11 +71,11 @@ export function AccountCard({ account, profile, onEdit, onDelete, baselineExpect
   const sortedChanges = [...(account.contributionChanges ?? [])].sort((a, b) => a.age - b.age);
 
   return (
-    <Card className={`tone-${account.type} overflow-hidden pt-0`}>
-      <CardHeader className="flex items-start justify-between gap-3 bg-[var(--tone-3)] py-3">
+    <Card className="overflow-hidden">
+      <CardHeader className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="truncate text-base text-ink-12" title={account.name}>{account.name}</h3>
-          <Badge tone={account.type} className="mt-1">{ACCOUNT_TYPE_LABELS[account.type]}</Badge>
+          <Badge tone={account.type} className="mt-2">{ACCOUNT_TYPE_LABELS[account.type]}</Badge>
         </div>
         <div className="flex shrink-0 gap-0.5">
           {onToggleContribPause && (

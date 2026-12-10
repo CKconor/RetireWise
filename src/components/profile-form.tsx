@@ -60,7 +60,7 @@ export function ProfileForm({ profile, onUpdate }: ProfileFormProps) {
       title="Your details" icon={<User />}
       contentClassName="space-y-4"
     >
-      <div className="grid grid-cols-2 gap-3">
+      <div className="field-row">
         <FormField id="birthday" label="Date of birth" hint={`Age ${profile.currentAge}`}>
           <DatePicker
             value={profile.birthday}
@@ -152,7 +152,7 @@ export function ProfileForm({ profile, onUpdate }: ProfileFormProps) {
 
         {profile.includeStatePension && (
           <>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="field-row">
               <FormField
                 id="statePensionAmount"
                 label="Weekly amount (£)"

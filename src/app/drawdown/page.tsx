@@ -67,8 +67,8 @@ export default function DrawdownPage() {
         initialPortfolio={initialPortfolio}
       />
 
-      <div className="grid gap-4 lg:grid-cols-12">
-        <div className="min-w-0 space-y-4 lg:col-span-4">
+      <div className="grid gap-5 lg:grid-cols-12">
+        <div className="min-w-0 space-y-5 lg:col-span-4">
           <DrawdownConfigPanel
             config={drawdownConfig}
             accounts={accounts}
@@ -81,7 +81,7 @@ export default function DrawdownPage() {
           />
         </div>
 
-        <div className="min-w-0 space-y-4 lg:col-span-8">
+        <div className="min-w-0 space-y-5 lg:col-span-8">
           <DepletionChart simulation={simulation} profile={profile} />
           <IncomeBreakdownChart simulation={simulation} accounts={accounts} />
           <MonteCarloChart

@@ -91,7 +91,7 @@ export function DrawdownConfigPanel({ config, accounts, retirementBalances, onUp
         </FormField>
       )}
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="field-row">
         <FormField
           id="drawdownReturnRate"
           label="Return after inflation (%)"
@@ -136,7 +136,7 @@ export function DrawdownConfigPanel({ config, accounts, retirementBalances, onUp
       {/* Account withdrawal order */}
       <div className="hairline-t pt-4">
         <p className="text-sm text-ink-12">Withdrawal order</p>
-        <p className="mb-1 text-xs text-ink-10">Accounts are drained in this order during retirement</p>
+        <p className="mb-1 text-xs text-ink-10">Drained in this order in retirement. Balances projected at retirement.</p>
         <AccountOrderList
           accounts={accounts}
           accountOrder={config.accountOrder}

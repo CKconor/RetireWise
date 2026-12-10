@@ -14,7 +14,7 @@ export default function SafetyPage() {
   return (
     <PageShell>
       <EnoughSection />
-      <div className="grid items-start gap-4 lg:grid-cols-2 [&>*]:min-w-0">
+      <div className="grid items-start gap-5 lg:grid-cols-2 [&>*]:min-w-0">
         <JobLossSection />
         <OverSavingSection />
       </div>

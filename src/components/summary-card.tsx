@@ -2,9 +2,7 @@
 
 import { UserProfile, ProjectionBaseline } from '@/types';
 import { formatCurrency } from '@/lib/calculations';
-import { onTrackTone } from '@/lib/utils';
 import { useRetirementSummary, useRetirementAnalysis } from '@/contexts/retirement-engine-context';
-import { Badge } from '@/components/ui/badge';
 import { Callout } from '@/components/ui/callout';
 import { Card } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -22,7 +20,7 @@ export function SummaryCard({ profile, projectionBaseline }: SummaryCardProps) {
 
   if (points.length === 0) {
     return (
-      <Card className="px-5">
+      <Card className="px-6">
         <EmptyState
           title="No projection yet"
           description={`Add an account to see your forecast. You have ${yearsToRetirement} years to retirement.`}
@@ -42,7 +40,6 @@ export function SummaryCard({ profile, projectionBaseline }: SummaryCardProps) {
 
   const surplus = projectedTotalReal - effectiveTarget;
   const isOnTrack = surplus >= 0;
-  const tone = onTrackTone(isOnTrack);
 
   const potentialReduction = monthlyContributions - requiredContribution;
   const reductionPercentage = monthlyContributions > 0
@@ -53,22 +50,19 @@ export function SummaryCard({ profile, projectionBaseline }: SummaryCardProps) {
   const hasDetails = showStatePension || baselineDelta !== null;
 
   return (
-    <Card className="px-5">
-      <div className={hasDetails ? 'grid gap-6 lg:grid-cols-12' : undefined}>
-        <div className={hasDetails ? 'min-w-0 space-y-4 lg:col-span-7' : 'space-y-4'}>
-          <div className="flex items-start justify-between gap-4">
-            <div className="min-w-0">
-              <p className="text-3xl tracking-[-0.02em] tabular-nums text-ink-12">{formatCurrency(projectedTotalReal)}</p>
-              <p className="text-sm text-ink-11">Projected at retirement, in today&apos;s money</p>
-              <p className="mt-0.5 text-xs tabular-nums text-ink-10">
-                {formatCurrency(projectedTotalNominal)} before {profile.expectedInflation}% inflation
-              </p>
-            </div>
-            <Badge>{yearsToRetirement} years to go</Badge>
+    <section className="pb-2">
+      <div className={hasDetails ? 'grid gap-10 lg:grid-cols-12' : undefined}>
+        <div className={hasDetails ? 'min-w-0 space-y-6 lg:col-span-7' : 'max-w-[640px] space-y-6'}>
+          <div className="min-w-0">
+            <p className="text-sm text-ink-11">Projected at retirement, in today&apos;s money</p>
+            <h1 className="mt-2 text-3xl tabular-nums">{formatCurrency(projectedTotalReal)}</h1>
+            <p className="mt-3 text-xs tabular-nums text-ink-10">
+              {formatCurrency(projectedTotalNominal)} before {profile.expectedInflation}% inflation · {yearsToRetirement} years to go
+            </p>
           </div>
 
           <div className="space-y-2">
-            <ProgressBar value={progress} tone={tone} />
+            <ProgressBar value={progress} tone="accent" />
             <div className="flex justify-between text-xs tabular-nums text-ink-10">
               <span>Progress to target</span>
               <span>{progress.toFixed(1)}%</span>
@@ -91,10 +85,10 @@ export function SummaryCard({ profile, projectionBaseline }: SummaryCardProps) {
         </div>
 
         {hasDetails && (
-          <div className="min-w-0 space-y-4 lg:col-span-5">
+          <div className="min-w-0 space-y-6 lg:col-span-5 lg:pt-1">
             {showStatePension && (
               <div>
-                <p className="mb-1 text-sm text-ink-12">State pension</p>
+                <h3 className="mb-1 text-sm">State pension</h3>
                 <div className="hairline-list tabular-nums">
                   {profile.statePensionAge > profile.retirementAge && (
                     <StatRow
@@ -113,7 +107,7 @@ export function SummaryCard({ profile, projectionBaseline }: SummaryCardProps) {
 
             {baselineDelta !== null && (
               <div>
-                <p className="mb-1 text-sm text-ink-12">Against baseline</p>
+                <h3 className="mb-1 text-sm">Against baseline</h3>
                 <div className="hairline-list tabular-nums">
                   <StatRow
                     label="Ahead or behind"
@@ -130,6 +124,6 @@ export function SummaryCard({ profile, projectionBaseline }: SummaryCardProps) {
           </div>
         )}
       </div>
-    </Card>
+    </section>
   );
 }

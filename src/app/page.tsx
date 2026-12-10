@@ -62,7 +62,7 @@ export default function Home() {
     <RetirementEngineProvider accounts={effectiveAccounts} profile={profile} withdrawals={effectiveLumpSumWithdrawals}>
       <PageShell onDownloadPdf={handleDownloadPdf} isGeneratingPdf={isGeneratingPdf}>
         {/* The answer first: am I on track? */}
-        <div className="space-y-4">
+        <div className="space-y-5">
           <SummaryCard profile={profile} projectionBaseline={projectionBaseline} />
           <StatsCards profile={profile} />
           <DashboardResult />
@@ -82,12 +82,12 @@ export default function Home() {
           onToggleContribPause={toggleContribPause}
         />
 
-        <div className="grid gap-4 lg:grid-cols-12">
-          <div className="min-w-0 space-y-4 lg:col-span-4">
+        <div className="grid gap-5 lg:grid-cols-12">
+          <div className="min-w-0 space-y-5 lg:col-span-4">
             <ProfileForm profile={profile} onUpdate={profileMut.update} />
           </div>
 
-          <div className="min-w-0 space-y-4 lg:col-span-8">
+          <div className="min-w-0 space-y-5 lg:col-span-8">
             <ProjectionChart accounts={accounts} profile={profile} lumpSumWithdrawals={effectiveLumpSumWithdrawals} pausedContribAccounts={pausedContribAccounts} />
             <LumpSumWithdrawals
               withdrawals={lumpSumWithdrawals}
@@ -110,7 +110,7 @@ export default function Home() {
               projectionBaseline={projectionBaseline}
             />
             <MilestoneTracker profile={profile} />
-            <div className="grid items-start gap-4 lg:grid-cols-2">
+            <div className="grid items-start gap-5 lg:grid-cols-2">
               <WhatIfScenarios accounts={accounts} profile={profile} lumpSumWithdrawals={effectiveLumpSumWithdrawals} />
               <IsaBridgeCard profile={profile} />
             </div>

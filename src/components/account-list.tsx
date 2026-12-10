@@ -71,9 +71,9 @@ export function AccountList({ accounts, profile, onAdd, onUpdate, onDelete, onSa
   );
 
   return (
-    <section className="space-y-4">
+    <section className="space-y-6">
       {accounts.length === 0 ? (
-        <Card className="px-5">
+        <Card className="px-6">
           <EmptyState
             icon={<Wallet />}
             title="No accounts yet"
@@ -91,22 +91,17 @@ export function AccountList({ accounts, profile, onAdd, onUpdate, onDelete, onSa
           <SectionHeader
             title="Accounts"
             description={
-              projectionBaseline ? (
-                <>
-                  Baseline set {formatDate(projectionBaseline.setDate)}.{' '}
-                  <button
-                    onClick={onClearBaseline}
-                    className="cursor-pointer rounded-sm underline underline-offset-2 outline-none hover:text-ink-12 focus-visible:outline-2 focus-visible:outline-offset-2"
-                  >
-                    Clear baseline
-                  </button>
-                </>
-              ) : (
-                'Set a baseline to track actual against expected growth.'
-              )
+              projectionBaseline
+                ? `Tracked against your baseline from ${formatDate(projectionBaseline.setDate)}.`
+                : 'Everything you hold, and where it is heading.'
             }
             action={
               <>
+                {projectionBaseline && onClearBaseline && (
+                  <Button variant="ghost" onClick={onClearBaseline}>
+                    Clear baseline
+                  </Button>
+                )}
                 {onSetBaseline && (
                   <Button variant="outline" onClick={onSetBaseline}>
                     {projectionBaseline ? 'Reset baseline' : 'Set baseline'}
@@ -119,7 +114,7 @@ export function AccountList({ accounts, profile, onAdd, onUpdate, onDelete, onSa
               </>
             }
           />
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {accounts.map((account) => (
               <AccountCard
                 key={account.id}

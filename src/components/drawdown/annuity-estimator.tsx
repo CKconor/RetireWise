@@ -86,7 +86,7 @@ export function AnnuityEstimator({ defaultPot, defaultPurchaseAge }: AnnuityEsti
         />
       </FormField>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="field-row">
         <FormField id="purchaseAge" label="Purchase age" hint="Age when you buy the annuity">
           <Input
             id="purchaseAge"

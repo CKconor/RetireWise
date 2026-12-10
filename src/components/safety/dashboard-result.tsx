@@ -15,10 +15,10 @@ export function DashboardResult() {
   );
 
   return (
-    <Card className="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
+    <Card className="flex flex-row flex-wrap items-center justify-between gap-3 px-5 py-4">
       <p className="text-sm text-ink-12">{summary ?? 'Enter your retirement spending to see if you have enough.'}</p>
-      <Link href="/safety" className="text-sm text-[var(--accent-11)] underline underline-offset-2">
-        {summary ? 'See Safety' : 'Go to Safety'}
+      <Link href="/safety" className="text-sm font-medium text-[var(--accent-11)] hover:underline underline-offset-4">
+        {summary ? 'See Safety' : 'Go to Safety'} →
       </Link>
     </Card>
   );

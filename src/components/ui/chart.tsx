@@ -18,7 +18,6 @@ export const CHART_COLORS = {
 const AXIS_TICK = { fill: CHART_COLORS.axis, fontSize: 12 };
 
 export const chartGridProps = {
-  strokeDasharray: '3 3',
   stroke: CHART_COLORS.grid,
   vertical: false,
 };
@@ -69,7 +68,7 @@ export function chartLineLabel(text: string, options: { width: number; color?: s
 
 export function ChartTooltipCard({ title, children }: { title: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="surface-overlay min-w-[180px] rounded-lg bg-popover px-3 py-2.5 text-xs tabular-nums text-ink-12 shadow-[var(--shadow-menu)]">
+    <div className="surface-overlay min-w-[180px] rounded-[var(--radius-panel)] bg-popover px-4 py-3 text-xs tabular-nums text-ink-12 shadow-[var(--shadow-menu)]">
       <p className="mb-1.5 text-ink-11">{title}</p>
       <div className="space-y-1">{children}</div>
     </div>

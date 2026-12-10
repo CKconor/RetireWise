@@ -54,7 +54,7 @@ export function JobLossSection() {
               max={24}
               value={inputs.monthsOutOfWork}
               onChange={(event) => setInputs({ monthsOutOfWork: Number(event.target.value) })}
-              className="w-full accent-[var(--primary-bg)]"
+              className="w-full accent-[var(--accent-9)]"
             />
           </div>
           <div className="grid gap-3 sm:grid-cols-2">

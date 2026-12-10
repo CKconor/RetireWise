@@ -15,11 +15,10 @@ interface MilestoneTrackerProps {
 }
 
 export function MilestoneTracker({ profile }: MilestoneTrackerProps) {
-  const { totalBalance: currentBalance, projectedTotalReal: projectedTotal, requiredBalanceNow, targetReachAge } = useRetirementSummary();
+  const { totalBalance: currentBalance, requiredBalanceNow, targetReachAge } = useRetirementSummary();
   const { points } = useRetirementAnalysis();
 
   const currentProgress = calculatePercentageOfTarget(currentBalance, profile.targetAmount, false);
-  const isOnTarget = projectedTotal >= profile.targetAmount;
   const currentValueGap = currentBalance - requiredBalanceNow;
 
   // Build milestones
@@ -53,7 +52,6 @@ export function MilestoneTracker({ profile }: MilestoneTrackerProps) {
 
   const scheduleGapYears = targetReachAge !== null ? profile.retirementAge - targetReachAge : null;
   const isAheadOfSchedule = scheduleGapYears !== null && scheduleGapYears > 0;
-  const tone = onTrackTone(isOnTarget);
 
   if (points.length === 0) {
     return (
@@ -76,7 +74,7 @@ export function MilestoneTracker({ profile }: MilestoneTrackerProps) {
       contentClassName="space-y-4"
     >
       {/* Progress track with a dot at each milestone */}
-      <div className={`tone-${tone} relative mx-2 h-1.5 rounded-full bg-ink-4`}>
+      <div className="tone-accent relative mx-2 h-1 rounded-full bg-ink-4">
         <div
           className="h-full rounded-full bg-[var(--tone-9)]"
           style={{ width: `${Math.min(100, currentProgress)}%` }}

@@ -107,7 +107,7 @@ export function DatePicker({ value, onChange, max, className }: DatePickerProps)
         <button
           type="button"
           className={cn(
-            'flex h-[var(--control-h)] w-full cursor-pointer items-center gap-2 rounded-md bg-ink-3 px-3 text-[length:var(--text-field)] tabular-nums text-ink-12 outline-none transition-[background-color] duration-150 ease-out',
+            'flex h-[var(--control-h)] w-full cursor-pointer items-center gap-2 rounded-full bg-ink-3 px-4 text-[length:var(--text-field)] tabular-nums text-ink-12 outline-none transition-[background-color] duration-150 ease-out',
             'hover:bg-ink-4 focus-visible:shadow-[0_0_0_2px_var(--focus-ring)]',
             !value && 'text-ink-10',
             className,
@@ -169,7 +169,7 @@ export function DatePicker({ value, onChange, max, className }: DatePickerProps)
                   disabled={disabled}
                   onClick={() => handleSelect(day)}
                   className={cn(
-                    'flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-sm tabular-nums text-ink-11 outline-none transition-colors duration-150 ease-out',
+                    'flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-sm tabular-nums text-ink-11 outline-none transition-colors duration-150 ease-out',
                     'hover:bg-[var(--ghost-hover)] hover:text-ink-12 focus-visible:outline-2 focus-visible:outline-offset-2',
                     disabled && 'pointer-events-none opacity-40',
                     selected && 'bg-primary text-primary-foreground shadow-[var(--shadow-primary)] hover:bg-[var(--primary-hover)] hover:text-primary-foreground',

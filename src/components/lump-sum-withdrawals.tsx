@@ -199,7 +199,7 @@ export function LumpSumWithdrawals({
               />
             </FormField>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="field-row">
               <FormField id="wAmount" label="Amount (£)">
                 <Input
                   id="wAmount"

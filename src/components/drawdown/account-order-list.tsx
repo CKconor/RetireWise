@@ -51,13 +51,13 @@ export function AccountOrderList({ accounts, accountOrder, retirementBalances, o
           <div key={id} className="flex items-center gap-3 py-2">
             <span className="w-4 shrink-0 text-sm tabular-nums text-ink-10">{index + 1}</span>
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="truncate text-sm text-ink-12" title={account.name}>{account.name}</span>
+              <p className="truncate text-sm font-medium text-ink-12" title={account.name}>{account.name}</p>
+              <div className="mt-1 flex items-center gap-2">
                 <Badge tone={account.type}>{ACCOUNT_TYPE_LABELS[account.type]}</Badge>
+                <span className="truncate text-xs tabular-nums text-ink-10" title="Projected at retirement">
+                  {formatCurrency(Math.round(balance))}
+                </span>
               </div>
-              <p className="mt-0.5 text-xs tabular-nums text-ink-10">
-                Projected: {formatCurrency(Math.round(balance))}
-              </p>
             </div>
             <div className="flex shrink-0 gap-0.5">
               <Button
